@@ -50,8 +50,6 @@ node 03-servidor-sincrono.js
 ```
 Abre en el navegador: [http://localhost:3001](http://localhost:3001)
 
-> ⚠️ `fs.readFileSync` bloquea el hilo principal mientras lee el archivo. No recomendado en producción con muchas peticiones concurrentes.
-
 ---
 
 ### Etapa 4 — Servidor asíncrono (lee un archivo)
@@ -59,9 +57,6 @@ Abre en el navegador: [http://localhost:3001](http://localhost:3001)
 node 04-servidor-asincrono.js
 ```
 Abre en el navegador: [http://localhost:3002](http://localhost:3002)
-
-> ✅ `fs.readFile` (con callback) no bloquea el hilo principal. Node.js puede atender otras peticiones mientras lee el archivo. Esta es la forma correcta en producción.
-
 ---
 
 ### Etapa 6 — Docker
@@ -79,21 +74,3 @@ docker run -p 3002:3002 node-practica
 Abre en el navegador: [http://localhost:3002](http://localhost:3002)
 
 ---
-
-## Diferencia clave: síncrono vs asíncrono
-
-| | Síncrono (`readFileSync`) | Asíncrono (`readFile`) |
-|---|---|---|
-| Bloquea el hilo | ✅ Sí | ❌ No |
-| Complejidad del código | Baja | Media (callback) |
-| Adecuado para producción | ❌ No | ✅ Sí |
-| Puerto en esta práctica | 3001 | 3002 |
-
----
-
-## Tecnologías
-
-- **Node.js** — Runtime de JavaScript del lado del servidor
-- **http** — Módulo nativo para crear servidores HTTP
-- **fs** — Módulo nativo para leer el sistema de archivos
-- **Docker** — Contenedorización de la aplicación
